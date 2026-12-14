@@ -1,5 +1,15 @@
 # GarageVerse
 
+[Jouer dans le navigateur](https://flatoupix.github.io/GarageVerse/) · [Démarrage local](#lancer-le-prototype-mobile) · [Historique](CHANGELOG.md)
+
+Ouvrez un booster, choisissez une voiture du garage et préparez-la pour une course par secteurs. Une carte rare n’est pas nécessairement la meilleure réponse au prochain duel.
+
+**En développement.** Le prototype utilise Vue 3, TypeScript, Vite et Supabase. Pour une première vérification, lancez `corepack yarn build` après installation, puis essayez le parcours joueur décrit plus bas. Le build vérifie les types et la compilation. Le ressenti à l’ouverture du booster se vérifie en jouant.
+
+**Contributions.** Pierre Nowak porte la vision produit, le game design, la direction UX et les itérations. L’intégralité du code a été confiée à des outils d’IA, principalement Claude. Pierre n’a écrit aucune ligne de code pour ce jeu.
+
+La bible ci-dessous conserve les hypothèses initiales. Le [journal des versions](CHANGELOG.md) permet de suivre les évolutions du prototype.
+
 ## Bible de conception · v0.5.0
 
 GarageVerse est un jeu mobile de cartes automobiles à collectionner, avec une progression RPG et des duels tactiques. Une Clio III diesel peut devenir la voiture à laquelle on tient le plus dans un garage qui contient aussi une Venom F5. On la collectionne pour ce qu’elle représente, on la prépare pour le rôle qu’on veut lui donner et on la joue quand ses qualités font la différence.
@@ -206,7 +216,7 @@ corepack yarn dev
 
 Ouvrir l’adresse affichée par Vite. Sur un téléphone connecté au même Wi-Fi privé, lancer `corepack yarn dev --host 0.0.0.0` et ouvrir l’adresse **Network** affichée par Vite. Pour vérifier le typage et produire le build, lancer `corepack yarn build`.
 
-La version **Neon Drive** est jouable de bout en bout : 50 voitures, 24 cartes Mécanique, trois boosters, un garage de préparation et six rivaux en course en secteurs. Les règles et la direction synthwave sont décrites dans [docs/meta.md](docs/meta.md). La sauvegarde (`garageverse:v2`) est propre au navigateur. Les cartes collectées dans le prototype précédent sont reprises automatiquement. Pour rejouer à zéro, utiliser une fenêtre privée ou effacer les données du site.
+La version **Neon Drive** est jouable de bout en bout : des voitures à collectionner, des cartes Mécanique, des boosters, un garage de préparation et six rivaux en course en secteurs. Les règles et la direction synthwave sont décrites dans [docs/meta.md](docs/meta.md). La sauvegarde (`garageverse:v2`) est propre au navigateur. Les cartes collectées dans le prototype précédent sont reprises automatiquement. Pour rejouer à zéro, utiliser une fenêtre privée ou effacer les données du site.
 
 ### Premier essai joueur
 
