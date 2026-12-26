@@ -14,7 +14,7 @@ const picture = computed(() => art.pack(`${props.booster}${props.legend ? '-lege
   <div class="pack-art" :class="[`pack-${booster}`, { 'pack-legend': legend }]" aria-hidden="true">
     <img v-if="picture" class="pack-picture" :src="picture" alt="" draggable="false" />
     <div class="pack-print">
-      <GameLogo size="pack" :flicker="false" />
+      <GameLogo size="pack" :animate="false" />
       <span v-if="legend" class="pack-ribbon">{{ t('Édition légendaire') }}</span>
       <div class="pack-wordmark">{{ t(pack.name) }}</div>
       <div class="pack-footer">{{ t('Collection 001 · 5 cartes') }}</div>

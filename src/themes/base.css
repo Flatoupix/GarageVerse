@@ -39,8 +39,6 @@ h1, h2, h3, p { margin: 0; }
   border-bottom: 1px solid var(--sand); }
 .brand, .settings-button, .link { border: 0; background: none; padding: 0; }
 .brand { display: flex; align-items: center; gap: 8px; font: 400 calc(clamp(0.75rem, 4vw, 1.1rem) * var(--dz)) var(--display); letter-spacing: .04em; white-space: nowrap; }
-.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius); font: 400 calc(0.75rem * var(--dz)) var(--display);
-  background: var(--night-2); color: var(--outline); box-shadow: var(--lift); }
 .brand-accent { color: var(--pink); text-shadow: none; }
 .wallet { display: flex; align-items: center; gap: 8px; }
 .credits { white-space: nowrap; font: 700 calc(.9rem * var(--dz)) var(--mono); color: var(--outline); padding: 6px 10px; border: 2px solid var(--yellow); border-radius: var(--radius); background: var(--yellow); }
@@ -767,7 +765,6 @@ body { background: var(--background); }
 .page-heading h1, .play-heading h1, .race-head h1, .race-end h1, .empty-state h1 { font: 400 calc(clamp(14px, 4vw, 22px) * var(--dz))/1.6 var(--display); background: none; }
 h2, h3 { line-height: 1.6; }
 .brand { font-size: clamp(8px, 2.6vw, 12px); letter-spacing: 0; white-space: normal; }
-.brand-mark { flex-shrink: 0; background: var(--yellow); color: var(--outline); }
 .topbar, .tabbar { background: var(--night); border-color: var(--outline); border-width: 3px; }
 .topbar { padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right)); gap: 6px; }
 .wallet { gap: 5px; } .credits { font-size: 9px; padding: 6px; }
