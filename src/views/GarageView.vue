@@ -8,6 +8,7 @@ import { claimSeries, craftCheck, seriesComplete, seriesProgress, freeParts, pre
 import { act, exchangeAlerts, narrow, ownedCount, reducedMotion, save } from '../game/store'
 import { edition } from '../game/art'
 import { confetti, palettes } from '../game/fx'
+import { theme } from '../game/theme'
 import CarCard from '../components/CarCard.vue'
 import CarThumb from '../components/CarThumb.vue'
 import GvButton from '../components/GvButton.vue'
@@ -31,6 +32,10 @@ const rarityFilter = computed<'' | Rarity>({
   set: value => { act(s => { s.preferences.garageRarity = value || undefined }) },
 })
 const family = ref('')
+// Thème Synthwave sur téléphone : les voitures d'abord, la recherche, les filtres et les tris se déplient à la demande.
+const foldable = computed(() => theme.value === 'neon' && narrow.value && tab.value === 'cars')
+const filtersOpen = ref(false)
+const activeFilters = computed(() => [garageFilter.value !== 'owned', rarityFilter.value, category.value, query.value.trim()].filter(Boolean).length)
 const showMissing = ref(false)
 const confirmingStripAll = ref(false)
 const mountedPartsCount = computed(() => totalMountedParts(save))
@@ -45,6 +50,8 @@ const sort = computed({
   get: () => save.preferences.garageSort ?? 'number',
   set: (value: string) => { act(s => { s.preferences.garageSort = value }) },
 })
+// Trier par une statistique sans la voir n'aurait pas de sens : les scores reviennent alors sur les cartes.
+const statSort = computed(() => ['power', 'acc', 'vit', 'man', 'end'].includes(sort.value))
 const quickSorts = [
   { id: 'number', label: t('Collection'), icon: '▦' }, { id: 'rarity', label: t('Rareté'), icon: '◆' },
   { id: 'power', label: t('Puissance'), icon: 'ϟ' }, { id: 'name', label: t('Nom'), icon: 'A↓' }, { id: 'copies', label: t('Doublons'), icon: '▣' },
@@ -155,7 +162,11 @@ const seriesCars = (ids: string[]) => ids.map(id => vehicleById.get(id)!)
       <button type="button" :aria-pressed="tab === 'parts'" @click="selectTab('parts')">{{ t('Mécaniques') }} <span>{{ ownedParts.length }}/{{ parts.length }}</span></button>
       <button type="button" :aria-pressed="tab === 'series'" @click="selectTab('series')">{{ t('Séries') }} <span v-help="'series'" :aria-label="t('Aide sur les séries')">?</span></button>
     </div>
-    <div v-if="tab !== 'series'" class="garage-tools">
+    <div v-if="foldable" class="garage-fold">
+      <span class="garage-count" role="status">{{ tp('{n} voiture', '{n} voitures', carList.length) }}</span>
+      <button type="button" class="button ghost" :aria-expanded="filtersOpen" aria-controls="garage-tools" @click="filtersOpen = !filtersOpen">{{ filtersOpen ? t('Fermer les filtres') : activeFilters ? t('Filtrer ({n})', { n: activeFilters }) : t('Filtrer') }}</button>
+    </div>
+    <div v-if="tab !== 'series'" v-show="!foldable || filtersOpen" id="garage-tools" class="garage-tools">
       <div v-if="tab === 'cars'" class="garage-filters" :aria-label="t('Afficher les voitures')">
         <GvButton variant="tab" v-for="f in garageFilters" :key="f.id" type="button" :aria-pressed="garageFilter === f.id" @click="garageFilter = f.id">{{ f.label }}</GvButton>
       </div>
@@ -221,7 +232,7 @@ const seriesCars = (ids: string[]) => ids.map(id => vehicleById.get(id)!)
       </div>
 
       <div v-if="tab === 'cars'" class="garage-density-bar">
-        <span class="garage-count">{{ tp('{n} voiture', '{n} voitures', carList.length) }}</span>
+        <span v-if="!foldable" class="garage-count">{{ tp('{n} voiture', '{n} voitures', carList.length) }}</span>
         <div class="garage-density" role="group" :aria-label="t('Nombre de voitures par ligne')">
           <span class="density-label">{{ t('Par ligne') }}</span>
           <div class="density-chips">
@@ -245,7 +256,7 @@ const seriesCars = (ids: string[]) => ids.map(id => vehicleById.get(id)!)
       <div
         v-if="carList.length"
         class="garage-grid"
-        :class="{ 'grid-custom': cols > 0, 'grid-single': cols === 1, 'grid-dense': cols >= 4, 'grid-sheet': sheet }"
+        :class="{ 'grid-custom': cols > 0, 'grid-single': cols === 1, 'grid-dense': cols >= 4, 'grid-sheet': sheet, 'with-stats': statSort }"
         :style="cols > 0 ? { '--garage-cols': String(cols) } : undefined"
       >
         <div v-for="v in carList" :key="v.id" class="garage-tile">
