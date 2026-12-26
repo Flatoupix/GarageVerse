@@ -2,7 +2,8 @@ import type { Dict } from './index'
 
 export const vuesAccueil: Dict = {
   // Accueil
-  'Collectionne 100 voitures, prépare-les pièce par pièce et bats les rivaux de la nuit en cinq secteurs.': 'Collect 100 cars, tune them part by part and beat the night’s rivals across five sectors.',
+  'En tête de ton écurie': 'Leading your team',
+  'Collectionne {n} voitures, prépare-les pièce par pièce et bats les rivaux de la nuit en cinq secteurs.': 'Collect {n} cars, tune them part by part and beat the night’s rivals across five sectors.',
   'Reprendre la Nuit sans fin · manche {n}': 'Resume Endless Night · round {n}',
   'Reprendre la course': 'Resume race',
   'Reprendre le booster': 'Resume booster',

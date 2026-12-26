@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { t } from '../i18n'
+import { edition } from '../game/art'
 import { partById, vehicleById } from '../game/data'
+import { theme } from '../game/theme'
 import { reducedMotion } from '../game/store'
 import type { Opening } from '../game/save'
 import CardBackFace from './CardBackFace.vue'
@@ -15,6 +17,8 @@ const pull = computed(() => props.opening.pulls[slot.value])
 const title = computed(() => pull.value.kind === 'car'
   ? `${vehicleById.get(pull.value.id)!.name} · ${t(vehicleById.get(pull.value.id)!.rarity)}`
   : `${partById.get(pull.value.id)!.name} · ${t('Mécanique')}`)
+// Thème Synthwave : l'illustration de la voiture révélée teinte tout l'écran.
+const tint = computed(() => theme.value === 'neon' && pull.value.kind === 'car' ? edition(pull.value.id, pull.value.style).art : undefined)
 const total = computed(() => props.opening.pulls.length)
 // Le geste reste local à la pile ; la progression passe toujours par BoosterView.
 const offset = ref(0)
@@ -92,6 +96,7 @@ function pointerCancel(event: PointerEvent) {
   <div class="reveal booster-stage" :class="{ 'stack-entering': entering }">
     <div class="booster-art">
       <div class="stack-stage" :class="glow && `glow-${glow}`">
+        <img v-if="faceUp && tint" class="stage-tint" :src="tint" alt="" aria-hidden="true" />
         <div v-if="glow === 'legendary' || glow === 'epic'" class="stage-rays" aria-hidden="true"></div>
         <div class="card-stack" :class="{ 'swipe-dragging': dragging, 'swipe-leaving': leaving, 'swipe-ready': faceUp }"
           :style="gestureStyle" @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerEnd"
