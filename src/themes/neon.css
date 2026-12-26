@@ -947,3 +947,22 @@ img[src*=".px"], .pixelated { image-rendering: pixelated; }
 @media (min-width: 1024px) {
   [data-theme="neon"] .sector-run:not(.run-manual, .run-live) { margin-inline: 0; border-radius: 14px; }
 }
+
+/* Garage : illustration, nom, coût et rareté lisibles ; le détail reste sur la fiche, ou sur la carte quand on trie par score. */
+.garage-fold { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.garage-fold .garage-count { font-size: .9rem; text-transform: none; letter-spacing: 0; }
+.garage-fold .button { min-height: 44px; }
+.garage-fold + .garage-tools { margin-top: 10px; }
+[data-theme="neon"] .garage-grid .car-card.compact .car-card-foot { display: none; }
+[data-theme="neon"] .garage-grid:not(.with-stats) .car-card.compact .stat-grid { display: none; }
+[data-theme="neon"] .garage-grid .car-card.compact .car-masthead-meta:not(:has(.car-stage)),
+[data-theme="neon"] .garage-grid .car-card.compact .car-masthead-meta > :first-child { display: none; }
+[data-theme="neon"] .garage-grid .car-card.compact .car-model > span { font-size: 6.6cqw; }
+[data-theme="neon"] .garage-grid .car-card.compact .car-lineup-cost { font-size: 6.2cqw; }
+[data-theme="neon"] .garage-grid .car-card.compact .car-lineup-cost b { font-size: 10cqw; }
+[data-theme="neon"] .garage-grid .car-card.compact .car-metadata { font-size: 7cqw; }
+[data-theme="neon"] .garage-grid .car-card.compact .card-art > img { object-fit: cover; object-position: center 62%; }
+/* Les étiquettes quittent le nom et la carrosserie. */
+[data-theme="neon"] .garage-grid:not(.grid-single, .grid-sheet) .new-car-badge { top: 24%; }
+[data-theme="neon"] .garage-grid:not(.grid-single, .grid-sheet, .with-stats) .tile-tag:not(.new-car-badge) { left: 7px; bottom: 13%; }
+[data-theme="neon"] .garage-grid:not(.grid-single, .grid-sheet, .with-stats) .copy-count { bottom: 13%; }
