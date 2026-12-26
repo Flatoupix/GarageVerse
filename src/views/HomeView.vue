@@ -4,9 +4,10 @@ import { VERSUS_OPEN } from '../game/features'
 import { computed } from 'vue'
 import GameLogo from '../components/GameLogo.vue'
 import { discover } from '../game/tutorial'
-import { art } from '../game/art'
+import { art, edition } from '../game/art'
 import { constraintText, localDate } from '../game/daily'
-import { boosterById, conditionIcons, conditionLabels, rivalById, series, vehicles } from '../game/data'
+import { boosterById, conditionIcons, conditionLabels, PIXEL, rivalById, series, vehicleById, vehicles } from '../game/data'
+import { theme } from '../game/theme'
 import { claimDailyBooster, prepareDaily, todayChallenge, unlockedRivals } from '../game/save'
 import { act, completedSeries, exchangeAlerts, dailySelected, ownedCount, save } from '../game/store'
 
@@ -26,17 +27,34 @@ const nextRival = computed(() => {
   const id = open.find(r => !save.record[r]?.wins) ?? open[open.length - 1]
   return rivalById.get(id)!
 })
+// Thème Synthwave : l'accueil montre la première voiture de l'écurie en grand. Une voiture restée en pixel art, l'édition
+// par défaut, y prend son illustration d'origine, comme les pièces et les rivaux ; une autre édition choisie est respectée.
+const lead = computed(() => {
+  const id = save.lineup.find(id => save.cars[id]) ?? Object.keys(save.cars)[0]
+  if (theme.value !== 'neon' || !id) return
+  const shown = save.cars[id].shown
+  const picture = (shown === PIXEL ? edition(id, 'Synthwave').art : undefined) ?? edition(id, shown).art
+  return picture ? { name: vehicleById.get(id)!.name, picture } : undefined
+})
 </script>
 
 <template>
   <main class="home">
-    <section class="hero" aria-labelledby="home-title">
-      <img v-if="art.hero" class="hero-picture" :src="art.hero" alt="" />
+    <section class="hero" :class="{ 'hero-car': lead }" aria-labelledby="home-title">
+      <img v-if="lead" class="hero-picture" :src="lead.picture" alt="" />
+      <img v-else-if="art.hero" class="hero-picture" :src="art.hero" alt="" />
       <div class="hero-sun" aria-hidden="true"></div>
       <div class="hero-content">
-        <span class="eyebrow"><span></span> Collection 001 · Neon Drive</span>
-        <h1 id="home-title" tabindex="-1"><GameLogo /></h1>
-        <p>{{ t('Collectionne 100 voitures, prépare-les pièce par pièce et bats les rivaux de la nuit en cinq secteurs.') }}</p>
+        <template v-if="lead">
+          <h1 id="home-title" class="visually-hidden" tabindex="-1">GarageVerse</h1>
+          <span class="hero-lead">{{ t('En tête de ton écurie') }}</span>
+          <strong class="hero-name">{{ lead.name }}</strong>
+        </template>
+        <template v-else>
+          <span class="eyebrow"><span></span> Collection 001 · Neon Drive</span>
+          <h1 id="home-title" tabindex="-1"><GameLogo /></h1>
+          <p>{{ t('Collectionne {n} voitures, prépare-les pièce par pièce et bats les rivaux de la nuit en cinq secteurs.', { n: vehicles.length }) }}</p>
+        </template>
         <div class="home-hero-actions">
           <button v-if="save.night" type="button" class="button primary" @click="emit('go', 'race')">{{ t('Reprendre la Nuit sans fin · manche {n}', { n: save.night.round }) }}</button>
           <button v-else-if="save.duel" type="button" class="button primary" @click="emit('go', 'race')">{{ t('Reprendre la course') }} <span aria-hidden="true">⟶</span></button>

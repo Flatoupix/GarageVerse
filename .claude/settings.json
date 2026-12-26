@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "awesome-gamedev-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+        "ref": "v3.1.0"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "disciplines@awesome-gamedev-agent-skills": true,
+    "genres@awesome-gamedev-agent-skills": true,
+    "web-engines@awesome-gamedev-agent-skills": true
+  }
+}
