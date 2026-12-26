@@ -899,9 +899,9 @@ img[src*=".px"], .pixelated { image-rendering: pixelated; }
 [data-theme="neon"] .hero-car { align-items: end; margin: -18px -16px 0; border: 0; border-radius: 0; box-shadow: none; background: var(--night);
   min-height: max(400px, calc(100svh - 136px - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
 .hero-car .hero-picture { object-position: center 62%; animation: none; }
-.hero-car::after { background: linear-gradient(180deg, transparent 52%, #0b0420c7 74%, var(--night) 100%); }
+.hero-car::after { background: linear-gradient(180deg, transparent 42%, #0b0420c7 70%, var(--night) 100%); }
 .hero-car .hero-content { padding: 0 16px 20px; min-width: 0; }
-.hero-lead { display: block; color: var(--sun); font-weight: 600; font-size: .95rem; }
+.hero-lead { display: block; color: var(--sun); font-weight: 600; font-size: .95rem; text-shadow: 0 0 6px #0b0420, 0 1px 3px #0b0420; }
 .hero-name { display: block; margin: 2px 0 14px; color: #fff; font: italic 700 clamp(2.2rem, 11vw, 3.6rem)/.98 var(--body); letter-spacing: -.03em; overflow-wrap: anywhere;
   text-shadow: 0 2px 14px #0b0420; }
 .hero-car .home-hero-actions > .primary { flex: 1 1 100%; min-height: 60px; font-size: 1.08rem; animation: none; }
@@ -934,3 +934,16 @@ img[src*=".px"], .pixelated { image-rendering: pixelated; }
 [data-theme="neon"] .sector-run:not(.run-manual, .run-live) .run-mover { top: 2px; height: calc(var(--car) * .5); }
 [data-theme="neon"] .sector-run:not(.run-manual, .run-live) .run-tag { top: 0; left: 50%; right: auto; translate: -50% 0; font-size: .82rem; z-index: 1; }
 [data-theme="neon"] .race .round-result:not(.manual-stage) { padding-inline: 0; border-width: 0; background: none; box-shadow: none; }
+/* La teinte plein écran reste derrière les messages et les boutons. */
+[data-theme="neon"] .reveal > .booster-messages, [data-theme="neon"] .reveal > .booster-actions { position: relative; z-index: 1; }
+/* Quand le mécano a un conseil, l'accueil lui laisse une place dès le premier écran. */
+[data-theme="neon"] .home:has(.mechanic-guide) .hero-car { min-height: max(300px, 46svh); }
+[data-theme="neon"] .home:has(.mechanic-guide) .hero-name { font-size: clamp(1.8rem, 9vw, 3rem); }
+/* Les rayons débordent de la carte : le cadre de lecture les coupe pour que la page ne s'élargisse pas. */
+[data-theme="neon"] .booster-play:has(.reveal) { overflow: clip; }
+@media (max-height: 700px) {
+  [data-theme="neon"] .sector-run:not(.run-manual, .run-live) { --car: min(36vw, 150px); --scene: 84px; }
+}
+@media (min-width: 1024px) {
+  [data-theme="neon"] .sector-run:not(.run-manual, .run-live) { margin-inline: 0; border-radius: 14px; }
+}
