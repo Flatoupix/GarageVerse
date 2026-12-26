@@ -18,7 +18,6 @@ h1, h2, h3, .hero h1, .page-heading h1, .play-heading h1, .race-head h1, .race-e
 .topbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; background: var(--stripes); }
 .brand { color: #fff; font: italic 800 22px var(--display); letter-spacing: .01em; }
 .brand-accent { color: var(--red); }
-.brand-mark { background: var(--red); color: #fff; box-shadow: none; font: italic 800 15px var(--display); clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); width: 38px; }
 .credits { background: none; border: 0; color: #fff; font: 800 20px var(--display); }
 .settings-button { border-color: #444; color: #fff; }
 button:not(.brand):not(.link):not(.filled) { box-shadow: none; }

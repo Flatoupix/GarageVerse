@@ -36,8 +36,6 @@ h1, h2, h3, p { margin: 0; }
   border-bottom: 1px solid #ff2a8a33; }
 .brand, .settings-button, .link { border: 0; background: none; padding: 0; }
 .brand { display: flex; align-items: center; gap: 8px; font: 900 clamp(.85rem, 4vw, 1.1rem) var(--display); letter-spacing: .04em; white-space: nowrap; }
-.brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; font: 900 .8rem var(--display);
-  background: linear-gradient(160deg, var(--sun), var(--magenta) 60%, var(--violet)); color: #1a0630; box-shadow: 0 0 14px #ff2a8a88; }
 .brand-accent { color: var(--pink); text-shadow: 0 0 10px color-mix(in srgb, var(--pink) 66.67%, transparent); }
 .wallet { display: flex; align-items: center; gap: 8px; }
 .credits { white-space: nowrap; font: 700 .9rem var(--mono); color: var(--sun); padding: 6px 10px; border: 1px solid #ffb34755; border-radius: 999px; background: #ffb34712; }
