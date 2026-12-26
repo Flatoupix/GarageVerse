@@ -14,7 +14,6 @@ body, .sky { background: var(--background); }
 h1, h2, h3, .hero h1, .page-heading h1, .play-heading h1, .race-head h1, .race-end h1, .empty-state h1 { font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
 .topbar { background: color-mix(in srgb, var(--background) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 0; }
 .brand { font: 800 18px var(--display); letter-spacing: -.02em; }
-.brand-mark { border-radius: 9px; background: var(--yellow); color: var(--outline); box-shadow: none; font: 800 12px var(--display); }
 .brand-accent { color: var(--text); }
 .credits { border-radius: 999px; background: var(--panel); border-color: var(--panel); color: var(--text); font: 700 14px var(--body); padding: 7px 12px; }
 .settings-button { border: 0; background: var(--panel); border-radius: 12px; }

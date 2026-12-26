@@ -33,6 +33,7 @@ import { shiftsPerSector, timingWindow, type TimingResult } from './game/timing'
 import { shiftGrade, turnGrade, type ManualFeedback, type ManualGrade } from './game/manual-feedback'
 import { timingFeedback } from './game/timing-text'
 import GameLogo from './components/GameLogo.vue'
+import brandIcon from '../pipeline/brand/icon.svg'
 import CarSheet from './views/CarSheet.vue'
 import FriendsView from './views/FriendsView.vue'
 import GarageView from './views/GarageView.vue'
@@ -558,7 +559,7 @@ watch(() => save.preferences.friendsEnabled, enabled => {
     <div class="sky" aria-hidden="true"><div class="sky-grid"></div></div>
     <header class="topbar">
       <button class="brand" type="button" :aria-label="t('GarageVerse, accueil')" @click="brandClick">
-        <span class="brand-mark" aria-hidden="true">GV</span><GameLogo v-if="theme === 'neon'" size="bar" :flicker="false" /><span v-else>GARAGE<span class="brand-accent">VERSE</span></span>
+        <img class="brand-icon" :src="brandIcon" alt="" /><GameLogo v-if="theme === 'neon'" size="bar" :animate="false" /><span v-else>GARAGE<span class="brand-accent">VERSE</span></span>
       </button>
       <div class="wallet">
         <span ref="wallet" class="credits" :class="creditMove" :aria-label="tp('{n} crédit', '{n} crédits', save.credits)"><span aria-hidden="true">₡ {{ shownCredits }}</span></span>
